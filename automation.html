@@ -14,6 +14,7 @@
             --bg: #050505;
             --card-bg: #111;
             --muted: #b0b0b0;
+            --border: #262626;
         }
 
         * { box-sizing: border-box; }
@@ -63,28 +64,36 @@
 
         .subtitle { color: var(--muted); margin: 0 0 36px; }
 
-        .cert-display {
+        .cert-banner {
             background: var(--card-bg);
-            padding: 28px;
+            padding: 24px 28px;
             border-radius: 18px;
-            border: 1px solid #222;
-            margin-bottom: 36px;
+            border: 1px solid var(--border);
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
         }
 
-        .cert-display h2 { margin: 0 0 20px; font-size: 1.35rem; }
+        .cert-banner h2 {
+            margin: 0 0 4px;
+            font-size: 1.2rem;
+            color: #fff;
+        }
 
-        .cert-img {
-            width: 100%;
-            max-width: 680px;
-            border-radius: 10px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+        .cert-banner p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
         }
 
         .verify-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 18px;
             padding: 10px 22px;
             border-radius: 50px;
             border: 1px solid var(--gold);
@@ -92,6 +101,7 @@
             text-decoration: none;
             font-size: 0.9rem;
             transition: 0.25s;
+            white-space: nowrap;
         }
 
         .verify-btn:hover {
@@ -114,7 +124,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .project-header h2 { margin: 0; font-size: 1.45rem; }
@@ -131,6 +141,7 @@
             padding: 8px 16px;
             border-radius: 999px;
             font-size: 0.88rem;
+            transition: 0.25s;
         }
 
         .github-link:hover {
@@ -138,51 +149,106 @@
             color: #000;
         }
 
-        .project-showcase {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            align-items: center;
-            margin: 24px 0;
+        .suite-summary {
+            color: #d4d4d4;
+            line-height: 1.75;
+            margin: 0 0 24px;
         }
 
-        .main-code-img {
-            width: 100%;
-            max-width: 760px;
-            border-radius: 12px;
-            border: 1px solid #2a2a2a;
+        code {
+            background: #171717;
+            color: var(--gold);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.88em;
         }
 
-        .result-layer {
-            width: 100%;
-            max-width: 640px;
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .module-card {
             background: var(--card-bg);
-            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .module-top {
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
-            border: 1px solid rgba(212, 175, 55, 0.55);
-            border-radius: 12px;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .module-card h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--gold);
         }
 
         .status-badge {
-            font-size: 0.8rem;
-            margin-bottom: 12px;
+            font-size: 0.75rem;
             color: var(--gold);
-            border: 1px solid var(--gold);
-            padding: 4px 12px;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            padding: 3px 10px;
             border-radius: 999px;
+            white-space: nowrap;
         }
 
-        .result-layer img {
-            width: 100%;
-            border-radius: 8px;
+        .module-card p {
+            color: #cfcfcf;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 0 0 12px;
         }
 
-        .description-text p {
-            color: #d4d4d4;
-            line-height: 1.75;
+        .module-meta {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .snapshot-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+
+        .snapshot-label {
+            font-size: 0.78rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        pre {
             margin: 0;
+            color: #e2e2e2;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .guarantees {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .guarantee-pill {
+            font-size: 0.82rem;
+            color: #e6e6e6;
+            background: #141414;
+            border: 1px solid #2c2c2c;
+            padding: 6px 12px;
+            border-radius: 999px;
         }
 
         @keyframes fadeIn {
@@ -202,40 +268,71 @@
         <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
 
         <h1 class="section-title">Python Automation</h1>
-        <p class="subtitle">Python Scripting &middot; Web Scraping &middot; CSV Export</p>
+        <p class="subtitle">Deterministic Pipelines &middot; Decimal Precision &middot; Audit-Ready CSVs</p>
 
-        <section class="cert-display">
-            <h2>Verified Certification (CS50P)</h2>
-            <img src="python_cert.png" alt="CS50P Python Certificate" class="cert-img">
+        <section class="cert-banner">
             <div>
-                <a href="https://cs50.harvard.edu/certificates/YOUR_CS50P_ID" target="_blank" rel="noopener" class="verify-btn">
-                    <i class="fas fa-check-circle"></i> Verify Certificate
-                </a>
+                <h2>Harvard CS50P — Introduction to Programming with Python</h2>
+                <p>Verified foundation behind the standard-library CLI pipelines and test suites.</p>
             </div>
+            <a href="https://cs50.harvard.edu/certificates/YOUR_CS50P_ID" target="_blank" rel="noopener" class="verify-btn">
+                <i class="fas fa-check-circle"></i> Verify Certificate
+            </a>
         </section>
 
         <section class="project-detail">
             <div class="project-header">
-                <h2><i class="fas fa-robot"></i>Web News Scraper</h2>
-                <a href="https://github.com/hadil-h/YOUR_SCRAPER_REPO" target="_blank" rel="noopener" class="github-link">
-                    <i class="fab fa-github"></i> View Code on GitHub
+                <h2><i class="fas fa-gears"></i>py-business-automation</h2>
+                <a href="https://github.com/hadil-h/py-business-automation" target="_blank" rel="noopener" class="github-link">
+                    <i class="fab fa-github"></i> View Suite on GitHub
                 </a>
             </div>
 
-            <div class="project-showcase">
-                <img src="script.png" alt="Python Web Scraper Code" class="main-code-img">
+            <p class="suite-summary">
+                Three-part Python standard-library automation suite for data hygiene, financial reconciliation,
+                and catalog monitoring. Uses <code>Decimal</code> (<code>ROUND_HALF_UP</code>), deterministic key
+                sorting, strict schema validation, and structured <code>errors_log.csv</code> isolation.
+            </p>
 
-                <div class="result-layer">
-                    <div class="status-badge">SAMPLE OUTPUT</div>
-                    <img src="excel.png" alt="CSV Output Preview in Spreadsheet">
-                </div>
+            <div class="modules-grid">
+                <article class="module-card">
+                    <div class="module-top">
+                        <h3>01-csv-cleaner</h3>
+                        <span class="status-badge">TESTED</span>
+                    </div>
+                    <p>Normalizes headers, trims and validates rows, and exports UTF-8 CSVs while isolating bad rows.</p>
+                    <div class="module-meta">Standard library &middot; Schema checks</div>
+                </article>
+
+                <article class="module-card">
+                    <div class="module-top">
+                        <h3>02-invoice-reconciler</h3>
+                        <span class="status-badge">7/7 TESTS</span>
+                    </div>
+                    <p>Aggregate-first matching on <code>(reference, currency)</code> with tolerance support and error logs.</p>
+                    <div class="module-meta">Decimal ROUND_HALF_UP &middot; Deterministic</div>
+                </article>
+
+                <article class="module-card">
+                    <div class="module-top">
+                        <h3>03-price-stock-monitor</h3>
+                        <span class="status-badge">5/5 TESTS</span>
+                    </div>
+                    <p>Snapshot diffing with <code>10.00%</code> price alerts, <code>5</code> low-stock threshold, and catalog diffs.</p>
+                    <div class="module-meta">Zero-division safe &middot; Audit CSVs</div>
+                </article>
             </div>
 
-            <div class="description-text">
-                <p>
-                    Python script using <b>Requests</b> and <b>BeautifulSoup</b> to fetch tech news headlines,
-                    handle basic request errors, and export UTF-8 CSV files ready for spreadsheet review.
-                </p>
+            <div class="snapshot-box">
+                <div class="snapshot-label">Sample Monitor Summary</div>
+                <pre>{'prev_valid': 5, 'curr_valid': 5, 'price_changes': 2, 'stock_alerts': 4, 'catalog_diffs': 2, 'errors': 1}</pre>
+            </div>
+
+            <div class="guarantees">
+                <span class="guarantee-pill">Zero external dependencies</span>
+                <span class="guarantee-pill">Order-independent outputs</span>
+                <span class="guarantee-pill">Isolated errors_log.csv</span>
+                <span class="guarantee-pill">No human imagery</span>
             </div>
         </section>
     </div>
