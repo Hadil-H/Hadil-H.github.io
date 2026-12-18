@@ -3,161 +3,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hadil | Portfolio</title>
-    <link rel="stylesheet" href="https://cloudflare.com">
+    <title>Hadil M. Hassan | Software & Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
-        :root { --gold: #d4af37; --bg: #050505; --card-bg: #111; }
-        body { background-color: var(--bg); color: #fff; font-family: 'Poppins', sans-serif; margin: 0; overflow-x: hidden; }
-        .hero { 
-            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
-            background: radical-gradient(circle, rgba(0,0,0,0.6) 0%, rgba(5,5,5,1) 100%), url('https://freepik.com');
-            background-size: cover; background-position: center; text-align: center; padding: 20px;
+        :root {
+            --gold: #d4af37;
+            --bg: #050505;
+            --card-bg: #111;
+            --muted: #a8a8a8;
         }
-        @media (max-width: 768px) {
-    h1 {
-        font-size: 2.2rem !important; /* تصغير الاسم ليناسب عرض الشاشة */
-        letter-spacing: 4px !important;
-    }
-    .main-logo {
-        width: 180px !important; /* تصغير اللوغو على الموبايل */
-        margin-bottom: -5px;
-    }
-    .bio {
-        font-size: 0.95rem !important; /* تصغير النص ليكون أسهل للقراءة */
-        padding: 0 10px;
-    }
-    .hero {
-        padding: 10px;
-        height: auto; /* فك القيد عن الطول ليتحرك المحتوى براحته */
-        min-height: 100vh;
-    }
-    .badge {
-        font-size: 0.75rem !important;
-        padding: 5px 10px !important;
-    }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
         }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.12) 0%, rgba(5, 5, 5, 1) 65%);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold);
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+        }
+
+        .availability::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
         .main-logo {
-            width: 280px; 
+            width: 240px;
             height: auto;
-            margin-bottom: -20px;
+            margin-bottom: -10px;
             mix-blend-mode: screen;
-            filter: brightness(1.2) contrast(1.1) drop-shadow(0 0 15px rgba(212, 175, 5, 0.4));
-            animation: pulse 3s infinite ease-in-out;
+            filter: brightness(1.15) drop-shadow(0 0 14px rgba(212, 175, 55, 0.35));
+            animation: pulse 3.2s infinite ease-in-out;
         }
-        h1 { 
-            font-size: 4rem; 
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        h1 {
+            font-size: 3.6rem;
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 8px;
-            margin: 0;
-
-            background: linear-gradient(to bottom, #cf972d 22%, #f1d37e 45%, #d4af37 50%, #8a6c2f 78%, #7a5d28 100%);
-           -webkit-background-clip: text;
-           -webkit-text-fill-color: transparent;
-
-           filter: drop-shadow(0px 1px 1px #000) 
-                drop-shadow(0px 2px 2px rgba(0,0,0,0.5)) 
-                drop-shadow(0px 4px 10px rgba(212, 175, 55, 0.3));
-
-           display: inline-block;
-           position: relative;
-        }
-
-        h1::after {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
-            background-size: 200% 100%;
+            letter-spacing: 6px;
+            margin: 8px 0 0;
+            background: linear-gradient(to bottom, #cf972d 22%, #f1d37e 48%, #8a6c2f 85%);
             -webkit-background-clip: text;
-            animation: shine 3s linear infinite;
+            -webkit-text-fill-color: transparent;
         }
-        
-        @keyframes shine {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-        
-        .hero p { font-size: 1.2rem; color: #888; margin-top: 10px; animation: fadeInUp 1.2s ease; }
 
-        .bio { max-width: 750px; margin: 25px auto; line-height: 1.8; color: #ccc; font-size: 1.15rem; }
+        .subtitle {
+            color: var(--gold);
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 10px 0 0;
+        }
+
+        .bio {
+            max-width: 720px;
+            margin: 20px auto;
+            line-height: 1.8;
+            color: #d4d4d4;
+            font-size: 1.08rem;
+        }
+
         .bio b { color: var(--gold); }
-        
-        .badges { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 30px; animation: fadeIn 2s ease; }
-        .badge { background: rgba(212, 175, 55, 0.1); border: 1px solid var(--gold); padding: 8px 20px; border-radius: 50px; font-weight: bold; color: var(--gold); transition: 0.3s; }
-        .badge:hover { background: var(--gold); color: #000; transform: translateY(-5px); }
 
-        .section-title { text-align: center; color: var(--gold); margin: 50px 0; font-size: 2rem; text-transform: uppercase; }
-        
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 10%; margin-bottom: 50px; }
-        .card { background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid #222; transition: 0.4s; position: relative; overflow: hidden; }
-        .card:hover { border-color: var(--gold); transform: scale(1.03); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1); }
-        .card i { font-size: 40px; color: var(--gold); margin-bottom: 20px; }
-        .card h3 { font-size: 1.5rem; margin-bottom: 15px; }
-        
-        .harvard-section { text-align: center; background: #0a0a0a; padding: 60px 20px; border-top: 1px solid #1a1a1a; }
-        .harvard-logo { font-size: 50px; color: #a51c30; margin-bottom: 10px; } /* Harvard Crimson Color */
+        .badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 16px;
+        }
 
-        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .badge {
+            background: rgba(212, 175, 55, 0.09);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gold);
+            transition: 0.25s;
+        }
 
-        .btn { padding: 15px 40px; background: var(--gold); color: #000; text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; margin-top: 40px; display: inline-block; }
-        .btn:hover { background: #fff; box-shadow: 0 0 20px var(--gold); }
+        .badge:hover {
+            background: var(--gold);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 13px 28px;
+            background: var(--gold);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover { background: #fff; }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1.5px solid var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.14);
+            color: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--gold);
+            margin: 56px 0 32px;
+            font-size: 1.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            padding: 0 8%;
+            margin-bottom: 56px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 18px;
+            border: 1px solid #222;
+            transition: 0.3s;
+            color: inherit;
+            text-decoration: none;
+            display: block;
+        }
+
+        .card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.12);
+        }
+
+        .card i {
+            font-size: 32px;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .card h3 { font-size: 1.35rem; margin: 0 0 10px; }
+        .card p { color: var(--muted); line-height: 1.65; margin: 0; font-size: 0.96rem; }
+
+        .harvard-section {
+            text-align: center;
+            background: #0a0a0a;
+            padding: 56px 20px;
+            border-top: 1px solid #1c1c1c;
+        }
+
+        .harvard-section p { color: var(--muted); max-width: 680px; margin: 10px auto 0; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.1rem; letter-spacing: 3px; }
+            .main-logo { width: 170px; margin-bottom: -4px; }
+            .bio { font-size: 0.98rem; }
+            .grid { padding: 0 5%; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="hero">
-        <img src="1777816570667.png" alt="Logo" class="main-logo">
-        <i class="fas fa-code" style="font-size: 50px; color: var(--gold); margin-bottom: 20px;"></i>
+    <header class="hero">
+        <div class="availability">Available for Remote Part-Time &amp; Project Work</div>
+        <img src="1777816570667.png" alt="Hadil M. Hassan Logo" class="main-logo">
         <h1>HADIL M. HASSAN</h1>
+        <div class="subtitle">Computer &amp; Communications Engineering Student | Software &amp; Web Developer</div>
         <p class="bio">
-            Passionate developer multi-certified by <b>Harvard University (CS50)</b>. 
-            Expert in building automation tools, managing complex databases, and performing advanced statistical analysis.
+            Self-driven developer with <b>6 Harvard CS50 certifications</b> and hands-on experience building
+            full-stack web apps, SQL databases, and Python automation scripts.
         </p>
-        
+
         <div class="badges">
             <span class="badge"><i class="fab fa-python"></i> Python</span>
             <span class="badge"><i class="fas fa-database"></i> SQL</span>
-            <span class="badge"><i class="fas fa-chart-line"></i> R Language</span>
-            <span class="badge"><i class="fas fa-shield-alt"></i> CyberSecurity</span>
+            <span class="badge"><i class="fas fa-chart-line"></i> R</span>
+            <span class="badge"><i class="fas fa-shield-alt"></i> Cybersecurity</span>
             <span class="badge"><i class="fas fa-globe"></i> Full-Stack</span>
         </div>
-        
-        <a href="#projects" class="btn">Explore My Work</a>
-    </div>
 
-    <div id="projects">
-        <h2 class="section-title">Professional Expertise</h2>
+        <div class="actions">
+            <a href="#projects" class="btn"><i class="fas fa-folder-open"></i> Explore My Work</a>
+            <a href="mailto:YOUR_EMAIL@example.com" class="btn btn-outline"><i class="fas fa-envelope"></i> Email Me</a>
+            <a href="https://github.com/hadil-h" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+    </header>
+
+    <main id="projects">
+        <h2 class="section-title">Selected Tracks &amp; Work</h2>
         <div class="grid">
-            <div class="card" onclick="location.href='automation.html'" style="cursor: pointer;">
+            <a href="automation.html" class="card">
                 <i class="fas fa-robot"></i>
-                <h3>Advanced Automation</h3>
-                <p>Building high-end Python scrapers and workflow automation tools that turn hours of work into seconds.</p>
-            </div>
-            <div class="card" onclick="location.href='web.html'" style="cursor: pointer;">
+                <h3>Python Automation</h3>
+                <p>Scripts and scrapers using Requests and BeautifulSoup to collect and export structured CSV data.</p>
+            </a>
+            <a href="web.html" class="card">
                 <i class="fas fa-laptop-code"></i>
                 <h3>Web Development</h3>
-                <p>Developing robust web applications with clean architecture using HTML5, CSS3, and JavaScript.</p>
-            </div>
-            <div class="card" onclick="location.href='cyber.html'" style="cursor: pointer;">
-                <h3>Cybersecurity</h3>
-                <p>Protecting systems and data integrity using industry-standard security protocols learned at Harvard.</p>
-            </div>
-            <div class="card" onclick="location.href='data.html'" style="cursor: pointer;">
-                <i class="fas fa-brain"></i>
-                <h3>Data Analysis</h3>
-                <p>Statistical modeling and data storytelling using R and SQL to drive data-informed decisions.</p>
-            </div>
+                <p>Full-stack web applications and Django projects with authentication, CRUD flows, and relational models.</p>
+            </a>
+            <a href="cyber.html" class="card">
+                <i class="fas fa-shield-halved"></i>
+                <h3>Cybersecurity Foundations</h3>
+                <p>Security fundamentals, threat awareness, and cryptographic implementations such as Caesar cipher in C.</p>
+            </a>
+            <a href="data.html" class="card">
+                <i class="fas fa-database"></i>
+                <h3>Data &amp; Databases</h3>
+                <p>Multi-table SQL querying and exploratory charts in R (ggplot2) with verifiable CS50SQL and CS50R work.</p>
+            </a>
         </div>
-    </div>
+    </main>
 
-    <div class="harvard-section">
-        <h2 style="color: #fff;">Multi-Certified by Harvard University</h2>
-        <p style="color: #888;">CS50x | CS50P | CS50SQL | CS50R | CS50 Cybersecurity</p>
-        <a href="https://khamsat.com" class="btn" style="background: transparent; color: var(--gold); border: 2px solid var(--gold);">Hire Me on Khamsat</a>
-    </div>
+    <section class="harvard-section">
+        <h2>Certified by Harvard University (CS50)</h2>
+        <p>CS50x &middot; CS50P &middot; CS50W &middot; CS50SQL &middot; CS50R &middot; CS50 Cybersecurity</p>
+        <div class="actions">
+            <a href="https://khamsat.com" target="_blank" rel="noopener" class="btn btn-outline">Khamsat Profile</a>
+        </div>
+    </section>
 
 </body>
 </html>
