@@ -64,36 +64,28 @@
 
         .subtitle { color: var(--muted); margin: 0 0 36px; }
 
-        .cert-banner {
+        .cert-display {
             background: var(--card-bg);
-            padding: 24px 28px;
+            padding: 28px;
             border-radius: 18px;
             border: 1px solid var(--border);
             margin-bottom: 32px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            text-align: left;
         }
 
-        .cert-banner h2 {
-            margin: 0 0 4px;
-            font-size: 1.2rem;
-            color: #fff;
-        }
+        .cert-display h2 { margin: 0 0 20px; font-size: 1.35rem; }
 
-        .cert-banner p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 0.9rem;
+        .cert-img {
+            width: 100%;
+            max-width: 680px;
+            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
         }
 
         .verify-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            margin-top: 18px;
             padding: 10px 22px;
             border-radius: 50px;
             border: 1px solid var(--gold);
@@ -101,7 +93,6 @@
             text-decoration: none;
             font-size: 0.9rem;
             transition: 0.25s;
-            white-space: nowrap;
         }
 
         .verify-btn:hover {
@@ -270,61 +261,61 @@
         <h1 class="section-title">Python Automation</h1>
         <p class="subtitle">Deterministic Pipelines &middot; Decimal Precision &middot; Audit-Ready CSVs</p>
 
-        <section class="cert-banner">
+        <section class="cert-display">
+            <h2>Verified Certification (CS50P)</h2>
+            <img src="python_cert.png" alt="CS50P Python Certificate" class="cert-img">
             <div>
-                <h2>Harvard CS50P — Introduction to Programming with Python</h2>
-                <p>Verified foundation behind the standard-library CLI pipelines and test suites.</p>
+                <a href="https://cs50.harvard.edu/certificates/YOUR_CS50P_ID" target="_blank" rel="noopener" class="verify-btn">
+                    <i class="fas fa-check-circle"></i> Verify Certificate
+                </a>
             </div>
-            <a href="https://cs50.harvard.edu/certificates/YOUR_CS50P_ID" target="_blank" rel="noopener" class="verify-btn">
-                <i class="fas fa-check-circle"></i> Verify Certificate
-            </a>
         </section>
 
-        <section class="project-detail">
+        <section class="project-detail" id="py-business-automation">
             <div class="project-header">
-                <h2><i class="fas fa-gears"></i>py-business-automation</h2>
+                <h2><i class="fas fa-layer-group"></i>py-business-automation</h2>
                 <a href="https://github.com/hadil-h/py-business-automation" target="_blank" rel="noopener" class="github-link">
-                    <i class="fab fa-github"></i> View Suite on GitHub
+                    <i class="fab fa-github"></i> Repository
                 </a>
             </div>
 
             <p class="suite-summary">
-                Three-part Python standard-library automation suite for data hygiene, financial reconciliation,
-                and catalog monitoring. Uses <code>Decimal</code> (<code>ROUND_HALF_UP</code>), deterministic key
-                sorting, strict schema validation, and structured <code>errors_log.csv</code> isolation.
+                Three-part Python standard-library automation suite for CSV hygiene, invoice reconciliation,
+                and catalog monitoring. Built around <code>Decimal</code> (<code>ROUND_HALF_UP</code>) math,
+                deterministic key sorting, strict schema checks, and <code>errors_log.csv</code> audit trails.
             </p>
 
             <div class="modules-grid">
                 <article class="module-card">
                     <div class="module-top">
                         <h3>01-csv-cleaner</h3>
-                        <span class="status-badge">TESTED</span>
+                        <span class="status-badge">CLEANED</span>
                     </div>
-                    <p>Normalizes headers, trims and validates rows, and exports UTF-8 CSVs while isolating bad rows.</p>
+                    <p>Header normalization, row validation, UTF-8 export, and malformed-row isolation.</p>
                     <div class="module-meta">Standard library &middot; Schema checks</div>
                 </article>
 
                 <article class="module-card">
                     <div class="module-top">
                         <h3>02-invoice-reconciler</h3>
-                        <span class="status-badge">7/7 TESTS</span>
+                        <span class="status-badge">7/7 PASSED</span>
                     </div>
-                    <p>Aggregate-first matching on <code>(reference, currency)</code> with tolerance support and error logs.</p>
+                    <p>Aggregate-first matching on <code>(reference, currency)</code> with tolerance and split states.</p>
                     <div class="module-meta">Decimal ROUND_HALF_UP &middot; Deterministic</div>
                 </article>
 
                 <article class="module-card">
                     <div class="module-top">
                         <h3>03-price-stock-monitor</h3>
-                        <span class="status-badge">5/5 TESTS</span>
+                        <span class="status-badge">5/5 PASSED</span>
                     </div>
-                    <p>Snapshot diffing with <code>10.00%</code> price alerts, <code>5</code> low-stock threshold, and catalog diffs.</p>
+                    <p>Snapshot diffing with <code>10.00%</code> price alerts, <code>5</code> low-stock threshold, and diffs.</p>
                     <div class="module-meta">Zero-division safe &middot; Audit CSVs</div>
                 </article>
             </div>
 
             <div class="snapshot-box">
-                <div class="snapshot-label">Sample Monitor Summary</div>
+                <div class="snapshot-label">Monitor Sample Output</div>
                 <pre>{'prev_valid': 5, 'curr_valid': 5, 'price_changes': 2, 'stock_alerts': 4, 'catalog_diffs': 2, 'errors': 1}</pre>
             </div>
 
@@ -332,7 +323,6 @@
                 <span class="guarantee-pill">Zero external dependencies</span>
                 <span class="guarantee-pill">Order-independent outputs</span>
                 <span class="guarantee-pill">Isolated errors_log.csv</span>
-                <span class="guarantee-pill">No human imagery</span>
             </div>
         </section>
     </div>
