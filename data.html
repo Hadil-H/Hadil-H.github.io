@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced Automation | Hadil M. Hassan</title>
-    <!-- استدعاء نفس الخطوط والأيقونات من صفحتك الرئيسية -->
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="https://cloudflare.com">
-    
+    <title>Data &amp; Databases | Hadil M. Hassan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
-        /* سحب نفس المتغيرات من كودك */
         :root {
             --gold: #d4af37;
             --bg: #050505;
             --card-bg: #111;
+            --muted: #a8a8a8;
         }
+
+        * { box-sizing: border-box; }
 
         body {
             background-color: var(--bg);
@@ -28,230 +30,334 @@
         .container {
             max-width: 1000px;
             margin: 0 auto;
-            padding: 60px 20px;
-            animation: fadeIn 1.2s ease;
+            padding: 60px 20px 72px;
+            animation: fadeIn 0.8s ease;
         }
 
-        /* تنسيق زر العودة بستايل الـ btn اللي عندك */
         .back-btn {
-            display: inline-block;
-            padding: 10px 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 28px;
             border: 2px solid var(--gold);
             color: var(--gold);
             text-decoration: none;
             border-radius: 50px;
-            margin-bottom: 40px;
-            transition: 0.4s;
-            font-size: 0.9rem;
+            margin-bottom: 36px;
+            transition: 0.3s;
+            font-size: 0.92rem;
         }
+
         .back-btn:hover {
             background: var(--gold);
-            color: #fff;
-            box-shadow: 0 0 20px var(--gold);
+            color: #000;
         }
 
         .section-title {
             color: var(--gold);
             text-transform: uppercase;
             letter-spacing: 2px;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            font-size: 2.3rem;
+            margin: 0 0 8px;
         }
 
-        /* كارت الشهادة بنفس ستايل الـ card عندك */
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 36px;
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 44px;
+        }
+
         .cert-display {
             background: var(--card-bg);
-            padding: 30px;
+            padding: 24px;
             border-radius: 20px;
             border: 1px solid #222;
-            margin: 40px 0;
-            transition: 0.4s;
+            transition: 0.3s;
         }
+
         .cert-display:hover {
             border-color: var(--gold);
-            transform: scale(1.02);
+        }
+
+        .cert-display h2 {
+            margin: 0 0 18px;
+            font-size: 1.15rem;
         }
 
         .cert-img {
             width: 100%;
-            max-width: 700px;
             border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .cert-caption {
+            margin: 16px 0 0;
+            color: var(--gold);
+            font-size: 0.9rem;
         }
 
         .project-detail {
             text-align: left;
             background: rgba(212, 175, 55, 0.05);
-            padding: 40px;
+            padding: 36px;
             border-radius: 20px;
+            border: 1px solid #242424;
             border-left: 5px solid var(--gold);
-            margin-top: 50px;
+            margin-bottom: 32px;
         }
 
-        .project-detail i {
-            color: var(--gold);
-            font-size: 2rem;
+        .project-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
             margin-bottom: 20px;
         }
 
+        .project-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .project-title i {
+            color: var(--gold);
+            font-size: 1.45rem;
+        }
+
+        .project-title h2 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
         .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             color: var(--gold);
             text-decoration: none;
             font-weight: 600;
-            border-bottom: 1px solid var(--gold);
-            padding-bottom: 2px;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            transition: 0.25s;
         }
-        .project-showcase {
-            position: relative;
-            width: 100%;
-            max-width: 850px;
-            margin: 40px auto;
-            cursor: pointer;
-            overflow: hidden;
-            border-radius: 15px;
-            border: 1px solid #333;
+
+        .github-link:hover {
+            background: var(--gold);
+            color: #000;
         }
-        
+
+        .code-snippet {
+            background: #0c0c0c;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 18px 0 22px;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.86rem;
+            line-height: 1.6;
+            color: #eaeaea;
+        }
+
         .project-showcase {
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            background: transparent;
-            border: none;
-            overflow: visible; /* عشان النص ما ينقص */
+            gap: 18px;
+            align-items: center;
+            margin: 22px 0 26px;
         }
-    
+
+        .main-code-img {
+            width: 100%;
+            max-width: 820px;
+            border-radius: 14px;
+            border: 1px solid #2c2c2c;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+        }
+
         .result-layer {
-            position: relative;
-            opacity: 1;
-            transform: scale(1);
-            background: #111;
-            padding: 20px 10px;
+            width: 100%;
+            max-width: 680px;
+            background: var(--card-bg);
+            padding: 18px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            border: 1px solid var(--gold);
+            border: 1px solid rgba(212, 175, 55, 0.65);
             border-radius: 12px;
-            margin-top: 15px;
         }
-    
+
         .status-badge {
-            font-size: 0.8rem;
-            margin-bottom: 15px;
+            font-size: 0.78rem;
+            margin-bottom: 12px;
             color: var(--gold);
             border: 1px solid var(--gold);
             padding: 4px 12px;
-            border-radius: 5px;
-            display: inline-block;
+            border-radius: 999px;
         }
-    
+
         .result-layer img {
-            width: 65%; /* تصغير الحجم ليكون متناسقاً مع الكود */
-            max-width: 600px; /* ضمان عدم كبرها الزائد في الشاشات الواسعة */
+            width: 100%;
             border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5); /* إضافة ظل بسيط ليعطي عمق */
         }
-        
-        /* تعديل للموبايل لكي لا تصبح صغيرة جداً */
-        @media (max-width: 768px) {
-            .result-layer img {
-                width: 90%; /* نكبرها قليلاً على الموبايل لتسهيل القراءة */
-            }
+
+        .description-text p {
+            color: #d6d6d6;
+            line-height: 1.75;
+            margin: 0 0 14px;
         }
-        
-    
-        .code-layer {
-            filter: none !important;
-            transform: none !important;
+
+        .meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        
-        .main-code-img {
-            width: 85%; /* نترك مساحة للنتيجة */
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+
+        .meta-pill {
+            font-size: 0.8rem;
+            color: #e4e4e4;
+            background: #141414;
+            border: 1px solid #2b2b2b;
+            padding: 5px 12px;
+            border-radius: 999px;
         }
-        
-        .result-overlay img { width: 100%; border-radius: 8px; }
-        .result-header { color: var(--gold); font-size: 0.7rem; padding: 5px; font-family: monospace; }
-        
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
+            from { opacity: 0; transform: translateY(18px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .section-title { font-size: 1.8rem; }
+            .project-detail { padding: 22px; }
         }
     </style>
 </head>
 <body>
-
     <div class="container">
         <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
 
-        <h1 class="section-title">DATA & DATABASES</h1>
-        <p style="color: #888;">Relational Databases • Statistical Analysis • Data Cleaning</p>
+        <h1 class="section-title">Data &amp; Databases</h1>
+        <p class="subtitle">Integrity Auditing &bull; Relational Modeling &bull; Statistical Visualization</p>
 
-        <!-- الشهادة -->
-        <div class="cert-display">
-            <h2 style="margin-bottom: 25px;">Verified Certification</h2>
-            <img src="sql_cert.png" alt="CS50 Database SQL Certificate" class="cert-img">
-            <p style="margin-top: 20px; color: var(--gold);">Issued by Harvard University</p>
-        </div>
-
-        
-        <!-- الشهادة -->
-        <div class="cert-display">
-            <h2 style="margin-bottom: 25px;">Verified Certification</h2>
-            <img src="r_cert.png" alt="CS50 R Language Certificate" class="cert-img">
-            <p style="margin-top: 20px; color: var(--gold);">Issued by Harvard University</p>
-        </div>
-
-        <!-- تفاصيل المشروع -->
-        <div class="project-detail">
-            <i class="fas fa-robot"></i>
-            <h2>Relational Data Investigation & Pattern Analysis</h2>
-            
-            <div class="project-showcase">
-                <!-- صورة الكود (الأساس) -->
-                <div class="code-layer">
-                    <img src="query.png" alt="SQLITE Code" class="main-code-img">
+        <section class="project-detail">
+            <div class="project-header">
+                <div class="project-title">
+                    <i class="fas fa-shield-halved"></i>
+                    <h2>SQL Integrity Auditor (CLI)</h2>
                 </div>
-                
-                <!-- صورة ملف الإكسل (النتيجة تطفو فوق الكود) -->
+                <a href="https://github.com/hadil-h/sql-integrity-auditor" target="_blank" rel="noopener" class="github-link">
+                    <i class="fab fa-github"></i> Auditor Repo
+                </a>
+            </div>
+
+            <div class="description-text">
+                <p>
+                    Standard-library Python CLI that validates SQLite foreign keys, case-insensitive duplicate emails,
+                    and order totals using <b>Decimal</b> reconciliation, emitting deterministic <code>anomalies.csv</code>,
+                    <code>audit_report.json</code>, and a SHA-256 digest.
+                </p>
+            </div>
+
+            <div class="code-snippet">
+<pre>python -m unittest discover -s tests -v
+python auditor.py --db test.db --out-csv anomalies.csv --out-json audit_report.json --fail-on-anomalies</pre>
+            </div>
+
+            <div class="meta-pills">
+                <span class="meta-pill">Python stdlib</span>
+                <span class="meta-pill">Decimal reconciliation</span>
+                <span class="meta-pill">SHA-256 audit trail</span>
+                <span class="meta-pill">unittest</span>
+            </div>
+        </section>
+
+        <section class="project-detail">
+            <div class="project-header">
+                <div class="project-title">
+                    <i class="fas fa-database"></i>
+                    <h2>Relational Data Investigation &amp; Pattern Analysis</h2>
+                </div>
+                <a href="https://github.com/hadil-h" target="_blank" rel="noopener" class="github-link">
+                    <i class="fab fa-github"></i> SQL Repo
+                </a>
+            </div>
+
+            <div class="project-showcase">
+                <img src="query.png" alt="SQLite relational query code" class="main-code-img">
                 <div class="result-layer">
-                    <div class="status-badge">RESULT GENERATED ✅</div>
-                    <img src="table.png" alt="SQL table Result Preview">
+                    <div class="status-badge">QUERY RESULT</div>
+                    <img src="table.png" alt="SQL query output table">
                 </div>
             </div>
-        
-            <div class="description-text">
-                <p>Relational Database Investigation: Implementing complex multi-table <b>JOINs</b> and advanced <b>filtering</b> to track and analyze specific transaction patterns across large datasets.</p>
-         </div>
-    </div>
 
-    <div class="project-detail">
-            <i class="fas fa-robot"></i>
-            <h2>Automated Climate Data Analysis</h2>
-            
-            <div class="project-showcase">
-                <!-- صورة الكود (الأساس) -->
-                <div class="code-layer">
-                    <img src="r_code.png" alt="R Language Code" class="main-code-img">
-                </div>
-                
-                <!-- صورة ملف الإكسل (النتيجة تطفو فوق الكود) -->
-                <div class="result-layer">
-                    <div class="status-badge">RESULT GENERATED ✅</div>
-                    <img src="graph.png" alt="Excel Result Preview">
+            <div class="description-text">
+                <p>
+                    Relational queries with multi-table <b>JOINs</b>, aggregations, and filtering to trace
+                    transaction patterns across normalized SQLite schemas.
+                </p>
+                <div class="meta-pills">
+                    <span class="meta-pill">SQLite</span>
+                    <span class="meta-pill">Normalized joins</span>
+                    <span class="meta-pill">CS50 SQL</span>
                 </div>
             </div>
-        
-            <div class="description-text">
-                <p>Developing R scripts to process environmental datasets and generate high-fidelity visualizations. Leveraged <b>ggplot2</b> to map temperature trends, providing clear insights through statistical plotting.</p>
-         </div>
-    </div>
+        </section>
 
+        <section class="project-detail">
+            <div class="project-header">
+                <div class="project-title">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Climate Trend Visualization (Supporting)</h2>
+                </div>
+                <a href="https://github.com/hadil-h" target="_blank" rel="noopener" class="github-link">
+                    <i class="fab fa-github"></i> R Repo
+                </a>
+            </div>
+
+            <div class="project-showcase">
+                <img src="r_code.png" alt="R script for climate data processing" class="main-code-img">
+                <div class="result-layer">
+                    <div class="status-badge">PLOT OUTPUT</div>
+                    <img src="graph.png" alt="Temperature trend chart generated in R">
+                </div>
+            </div>
+
+            <div class="description-text">
+                <p>
+                    Reproducible <b>R</b> and <b>ggplot2</b> plotting script inspecting multi-period temperature
+                    trends as a supporting statistical artifact.
+                </p>
+                <div class="meta-pills">
+                    <span class="meta-pill">R &amp; ggplot2</span>
+                    <span class="meta-pill">CS50R</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="certs-grid">
+            <div class="cert-display">
+                <h2>CS50 SQL Certificate</h2>
+                <img src="sql_cert.png" alt="CS50 Database SQL Certificate" class="cert-img">
+                <p class="cert-caption">Harvard University</p>
+            </div>
+
+            <div class="cert-display">
+                <h2>CS50R Certificate</h2>
+                <img src="r_cert.png" alt="CS50 R Language Certificate" class="cert-img">
+                <p class="cert-caption">Harvard University</p>
+            </div>
+        </section>
+    </div>
 </body>
 </html>
-    <div class="container">
-        <a href="index.html" class="back-btn">← Back to Home</a>
-
-    </div>
