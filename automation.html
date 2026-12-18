@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced Automation | Hadil M. Hassan</title>
-    <!-- استدعاء نفس الخطوط والأيقونات من صفحتك الرئيسية -->
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="https://cloudflare.com">
-    
+    <title>Python Automation | Hadil M. Hassan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
-        /* سحب نفس المتغيرات من كودك */
         :root {
             --gold: #d4af37;
             --bg: #050505;
             --card-bg: #111;
+            --muted: #b0b0b0;
         }
+
+        * { box-sizing: border-box; }
 
         body {
             background-color: var(--bg);
@@ -26,158 +28,171 @@
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 960px;
             margin: 0 auto;
-            padding: 60px 20px;
-            animation: fadeIn 1.2s ease;
+            padding: 48px 20px 64px;
+            animation: fadeIn 0.8s ease;
         }
 
-        /* تنسيق زر العودة بستايل الـ btn اللي عندك */
         .back-btn {
-            display: inline-block;
-            padding: 10px 30px;
-            border: 2px solid var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 26px;
+            border: 1.5px solid var(--gold);
             color: var(--gold);
             text-decoration: none;
             border-radius: 50px;
-            margin-bottom: 40px;
-            transition: 0.4s;
-            font-size: 0.9rem;
+            margin-bottom: 32px;
+            transition: 0.25s;
+            font-size: 0.92rem;
         }
+
         .back-btn:hover {
             background: var(--gold);
-            color: #fff;
-            box-shadow: 0 0 20px var(--gold);
+            color: #000;
         }
 
         .section-title {
             color: var(--gold);
             text-transform: uppercase;
             letter-spacing: 2px;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            font-size: 2.2rem;
+            margin: 0 0 8px;
         }
 
-        /* كارت الشهادة بنفس ستايل الـ card عندك */
+        .subtitle { color: var(--muted); margin: 0 0 36px; }
+
         .cert-display {
             background: var(--card-bg);
-            padding: 30px;
-            border-radius: 20px;
+            padding: 28px;
+            border-radius: 18px;
             border: 1px solid #222;
-            margin: 40px 0;
-            transition: 0.4s;
+            margin-bottom: 36px;
         }
-        .cert-display:hover {
-            border-color: var(--gold);
-            transform: scale(1.02);
-        }
+
+        .cert-display h2 { margin: 0 0 20px; font-size: 1.35rem; }
 
         .cert-img {
             width: 100%;
-            max-width: 700px;
+            max-width: 680px;
             border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .verify-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.25s;
+        }
+
+        .verify-btn:hover {
+            background: var(--gold);
+            color: #000;
         }
 
         .project-detail {
             text-align: left;
-            background: rgba(212, 175, 55, 0.05);
-            padding: 40px;
-            border-radius: 20px;
-            border-left: 5px solid var(--gold);
-            margin-top: 50px;
+            background: rgba(212, 175, 55, 0.04);
+            padding: 34px;
+            border-radius: 18px;
+            border: 1px solid #242424;
+            border-left: 4px solid var(--gold);
         }
 
-        .project-detail i {
-            color: var(--gold);
-            font-size: 2rem;
+        .project-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
             margin-bottom: 20px;
         }
 
+        .project-header h2 { margin: 0; font-size: 1.45rem; }
+        .project-header i { color: var(--gold); margin-right: 8px; }
+
         .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             color: var(--gold);
             text-decoration: none;
             font-weight: 600;
-            border-bottom: 1px solid var(--gold);
-            padding-bottom: 2px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
         }
-        .project-showcase {
-            position: relative;
-            width: 100%;
-            max-width: 850px;
-            margin: 40px auto;
-            cursor: pointer;
-            overflow: hidden;
-            border-radius: 15px;
-            border: 1px solid #333;
+
+        .github-link:hover {
+            background: var(--gold);
+            color: #000;
         }
-        
+
         .project-showcase {
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            background: transparent;
-            border: none;
-            overflow: visible; /* عشان النص ما ينقص */
+            gap: 18px;
+            align-items: center;
+            margin: 24px 0;
         }
-    
+
+        .main-code-img {
+            width: 100%;
+            max-width: 760px;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+        }
+
         .result-layer {
-            position: relative;
-            opacity: 1;
-            transform: scale(1);
-            background: #111;
-            padding: 20px 10px;
+            width: 100%;
+            max-width: 640px;
+            background: var(--card-bg);
+            padding: 18px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            border: 1px solid var(--gold);
+            border: 1px solid rgba(212, 175, 55, 0.55);
             border-radius: 12px;
-            margin-top: 15px;
         }
-    
+
         .status-badge {
             font-size: 0.8rem;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             color: var(--gold);
             border: 1px solid var(--gold);
             padding: 4px 12px;
-            border-radius: 5px;
-            display: inline-block;
+            border-radius: 999px;
         }
-    
+
         .result-layer img {
-            width: 65%; /* تصغير الحجم ليكون متناسقاً مع الكود */
-            max-width: 600px; /* ضمان عدم كبرها الزائد في الشاشات الواسعة */
+            width: 100%;
             border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5); /* إضافة ظل بسيط ليعطي عمق */
         }
-        
-        /* تعديل للموبايل لكي لا تصبح صغيرة جداً */
-        @media (max-width: 768px) {
-            .result-layer img {
-                width: 90%; /* نكبرها قليلاً على الموبايل لتسهيل القراءة */
-            }
+
+        .description-text p {
+            color: #d4d4d4;
+            line-height: 1.75;
+            margin: 0;
         }
-        
-    
-        .code-layer {
-            filter: none !important;
-            transform: none !important;
-        }
-        
-        .main-code-img {
-            width: 85%; /* نترك مساحة للنتيجة */
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-        }
-        
-        .result-overlay img { width: 100%; border-radius: 8px; }
-        .result-header { color: var(--gold); font-size: 0.7rem; padding: 5px; font-family: monospace; }
-        
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
+            from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .section-title { font-size: 1.7rem; }
+            .project-detail { padding: 22px; }
         }
     </style>
 </head>
@@ -186,45 +201,44 @@
     <div class="container">
         <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
 
-        <h1 class="section-title">Advanced Automation</h1>
-        <p style="color: #888;">Python Scripting • Web Scraping • Workflow Optimization</p>
+        <h1 class="section-title">Python Automation</h1>
+        <p class="subtitle">Python Scripting &middot; Web Scraping &middot; CSV Export</p>
 
-        <!-- الشهادة -->
-        <div class="cert-display">
-            <h2 style="margin-bottom: 25px;">Verified Certification</h2>
-            <img src="python_cert.png" alt="CS50 Automation Certificate" class="cert-img">
-            <p style="margin-top: 20px; color: var(--gold);">Issued by Harvard University</p>
-        </div>
+        <section class="cert-display">
+            <h2>Verified Certification (CS50P)</h2>
+            <img src="python_cert.png" alt="CS50P Python Certificate" class="cert-img">
+            <div>
+                <a href="https://cs50.harvard.edu/certificates/YOUR_CS50P_ID" target="_blank" rel="noopener" class="verify-btn">
+                    <i class="fas fa-check-circle"></i> Verify Certificate
+                </a>
+            </div>
+        </section>
 
-        <!-- تفاصيل المشروع -->
-        <div class="project-detail">
-            <i class="fas fa-robot"></i>
-            <h2>Project Logic: Web News Scraper</h2>
-            
+        <section class="project-detail">
+            <div class="project-header">
+                <h2><i class="fas fa-robot"></i>Web News Scraper</h2>
+                <a href="https://github.com/hadil-h/YOUR_SCRAPER_REPO" target="_blank" rel="noopener" class="github-link">
+                    <i class="fab fa-github"></i> View Code on GitHub
+                </a>
+            </div>
+
             <div class="project-showcase">
-                <!-- صورة الكود (الأساس) -->
-                <div class="code-layer">
-                    <img src="script.png" alt="Python Web Scraper Code" class="main-code-img">
-                </div>
-                
-                <!-- صورة ملف الإكسل (النتيجة تطفو فوق الكود) -->
+                <img src="script.png" alt="Python Web Scraper Code" class="main-code-img">
+
                 <div class="result-layer">
-                    <div class="status-badge">RESULT GENERATED ✅</div>
-                    <img src="excel.png" alt="Excel Result Preview">
+                    <div class="status-badge">SAMPLE OUTPUT</div>
+                    <img src="excel.png" alt="CSV Output Preview in Spreadsheet">
                 </div>
             </div>
-        
+
             <div class="description-text">
-                <p>This Python script utilizes <b>BeautifulSoup</b> and <b>Requests</b> to crawl tech news platforms. 
-                It extracts the latest headlines, sanitizes the data, and exports it into a structured CSV format compatible with Excel.</p>
+                <p>
+                    Python script using <b>Requests</b> and <b>BeautifulSoup</b> to fetch tech news headlines,
+                    handle basic request errors, and export UTF-8 CSV files ready for spreadsheet review.
+                </p>
             </div>
-         </div>
+        </section>
     </div>
 
 </body>
 </html>
-    <div class="container">
-        <a href="index.html" class="back-btn">← Back to Home</a>
-
-        
-
